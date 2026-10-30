@@ -118,7 +118,8 @@ export default function InputPage() {
 
   const handleDateChange = (label: string) => {
     const wd = weekDates.find(d => d.label === label)
-    setForm(f => ({ ...f, dateLabel: label, dayOfWeek: wd?.day || '' }))
+    if (!wd) return
+    setForm(f => ({ ...f, dateLabel: label, dayOfWeek: wd.day }))
   }
 
   const handleDayStatus = async (key: DayStatus) => {

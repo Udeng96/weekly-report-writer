@@ -174,7 +174,7 @@ export async function exportToExcel({
 
   // 1. Update sharedStrings.xml
   let ssXml = await zip.file('xl/sharedStrings.xml')!.async('string')
-  const siMatches = [...ssXml.matchAll(/<si>(.*?)<\/si>/gs)]
+  const siMatches = [...ssXml.matchAll(/<si>([\s\S]*?)<\/si>/g)]
   Object.entries(fixedUpdates).forEach(([idxStr, newVal]) => {
     const idx = parseInt(idxStr)
     if (siMatches[idx]) {
@@ -208,7 +208,7 @@ export async function exportToExcel({
     compression: 'DEFLATE',
     compressionOptions: { level: 6 },
   })
-  const blob = new Blob([outBytes], {
+  const blob = new Blob([new Uint8Array(outBytes).buffer], {
     type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   })
   const url = URL.createObjectURL(blob)
